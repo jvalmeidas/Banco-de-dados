@@ -1,19 +1,11 @@
-# PROJETO FINAL – BANCO DE DADOS
+-- ============================================
+-- SISTEMA DE ACADEMIA - BANCO DE DADOS
+-- ============================================
 
-## SISTEMA DE ACADEMIA
+-- ============================================
+-- 1. CRIAÇÃO DAS TABELAS
+-- ============================================
 
-### Integrantes do Grupo
-
-* Giovanna Harumi Masuda Taketani – 10737162
-* João Pedro Pizarro Buldrini – 10437056
-* João Vitor Almeida – 10736446
-* Vitor Akira Shimabukuro – 10737561
-
----
-
-# Projeto_BDI_Create.sql
-
-sql
 CREATE TABLE Plano (
     id_plano NUMBER PRIMARY KEY,
     nome VARCHAR2(50),
@@ -47,7 +39,6 @@ CREATE TABLE Treino (
     CONSTRAINT fk_treino_instrutor
     FOREIGN KEY (id_instrutor)
     REFERENCES Instrutor(id_instrutor),
-
     CONSTRAINT fk_treino_aluno
     FOREIGN KEY (id_aluno)
     REFERENCES Aluno(id_aluno)
@@ -83,25 +74,20 @@ CREATE TABLE Especialidade (
 CREATE TABLE Instrutor_Especialidade (
     id_instrutor NUMBER,
     id_especialidade NUMBER,
-
     CONSTRAINT pk_instrutor_especialidade
     PRIMARY KEY (id_instrutor, id_especialidade),
-
     CONSTRAINT fk_ie_instrutor
     FOREIGN KEY (id_instrutor)
     REFERENCES Instrutor(id_instrutor),
-
     CONSTRAINT fk_ie_especialidade
     FOREIGN KEY (id_especialidade)
     REFERENCES Especialidade(id_especialidade)
 );
 
+-- ============================================
+-- 2. INSERÇÃO DE DADOS
+-- ============================================
 
----
-
-# Projeto_BDI_Insert.sql
-
-sql
 INSERT INTO Plano VALUES (1, 'Mensal', 120.00, '1 Mes');
 INSERT INTO Plano VALUES (2, 'Trimestral', 300.00, '3 Meses');
 INSERT INTO Plano VALUES (3, 'Anual', 1000.00, '12 Meses');
@@ -140,25 +126,17 @@ INSERT INTO Instrutor_Especialidade VALUES (3,3);
 
 COMMIT;
 
+-- ============================================
+-- 3. CONSULTAS, UPDATE E DELETE
+-- ============================================
 
----
-
-# Projeto_BDI_Consulta.sql
-
-## 1. Consulta com função agregada sem GROUP BY
-
-sql
+-- CONSULTA 1: Função agregada sem GROUP BY
 SELECT SUM(p.valor) AS total_pagamentos
 FROM Pagamento p
 JOIN Aluno a ON p.id_aluno = a.id_aluno
 WHERE a.id_plano = 1;
 
-
----
-
-## 2. Consulta com GROUP BY e HAVING
-
-sql
+-- CONSULTA 2: GROUP BY e HAVING
 SELECT i.nome AS instrutor,
        COUNT(t.id_treino) AS quantidade_treinos
 FROM Instrutor i
@@ -168,12 +146,7 @@ WHERE a.id_plano IS NOT NULL
 GROUP BY i.nome
 HAVING COUNT(t.id_treino) >= 1;
 
-
----
-
-## 3. Consulta envolvendo 3 tabelas
-
-sql
+-- CONSULTA 3: JOIN envolvendo 3 tabelas
 SELECT a.nome AS aluno,
        t.descricao AS treino,
        i.nome AS instrutor
@@ -182,12 +155,7 @@ JOIN Treino t ON a.id_aluno = t.id_aluno
 JOIN Instrutor i ON t.id_instrutor = i.id_instrutor
 WHERE i.nome = 'Ricardo Gomes';
 
-
----
-
-## 4. Consulta com SUBSELECT
-
-sql
+-- CONSULTA 4: SUBSELECT
 SELECT nome
 FROM Aluno
 WHERE id_aluno IN (
@@ -196,12 +164,7 @@ WHERE id_aluno IN (
     WHERE valor > 200
 );
 
-
----
-
-## 5. UPDATE solicitado
-
-sql
+-- UPDATE
 SELECT * FROM Plano;
 
 UPDATE Plano
@@ -210,114 +173,11 @@ WHERE id_plano = 1;
 
 SELECT * FROM Plano;
 
-
----
-
-## 6. DELETE solicitado
-
-sql
+-- DELETE
 SELECT * FROM Avaliacao;
 
 DELETE FROM Avaliacao
 WHERE id_avaliacao = 4;
 
 SELECT * FROM Avaliacao;
-
-
----
-
-# Projeto_BDI_Create.txt
-
-txt
-Tabela PLANO criada.
-Tabela ALUNO criada.
-Tabela INSTRUTOR criada.
-Tabela TREINO criada.
-Tabela PAGAMENTO criada.
-Tabela AVALIACAO criada.
-Tabela ESPECIALIDADE criada.
-Tabela INSTRUTOR_ESPECIALIDADE criada.
-
-Insercoes realizadas com sucesso.
-
-Commit concluido.
-
-
----
-
-# Projeto_BDI_Consulta.txt
-
-txt
-Consulta 1 executada com sucesso.
-TOTAL_PAGAMENTOS
------------------
-240
-
-Consulta 2 executada com sucesso.
-INSTRUTOR         QUANTIDADE_TREINOS
----------------- --------------------
-Ricardo Gomes     2
-Paula Martins     1
-Eduardo Santos    1
-
-Consulta 3 executada com sucesso.
-ALUNO              TREINO                  INSTRUTOR
------------------- ---------------------- ----------------
-Carlos Silva       Treino de Hipertrofia  Ricardo Gomes
-Fernanda Lima      Treino Avancado        Ricardo Gomes
-
-Consulta 4 executada com sucesso.
-NOME
-------------------
-Mariana Souza
-Lucas Oliveira
-
-Update realizado com sucesso.
-Delete realizado com sucesso.
-
-
----
-
-# Descrição do Projeto
-
-## Resumo
-
-Este projeto apresenta a modelagem e implementação de um banco de dados para gerenciamento de uma academia. O sistema foi desenvolvido com o objetivo de armazenar informações relacionadas aos alunos, instrutores, planos, treinos, pagamentos, avaliações físicas e especialidades.
-
-## Objetivo
-
-O objetivo principal é facilitar o gerenciamento das atividades da academia por meio de um banco de dados relacional estruturado.
-
-## Entidades do Sistema
-
-* Plano
-* Aluno
-* Instrutor
-* Treino
-* Pagamento
-* Avaliacao
-* Especialidade
-* Instrutor_Especialidade
-
-## Relacionamentos
-
-* Um plano pode possuir vários alunos.
-* Um aluno pode possuir vários pagamentos.
-* Um aluno pode realizar vários treinos.
-* Um instrutor pode montar vários treinos.
-* Um instrutor pode possuir várias especialidades.
-
----
-
-# Observações Finais
-
-O projeto atende aos requisitos solicitados no PDF da atividade:
-
-* Mais de 5 tabelas
-* Consultas com JOIN
-* Consulta com GROUP BY e HAVING
-* Consulta com SUBSELECT
-* UPDATE
-* DELETE
-* Scripts SQL completos
-* Arquivos TXT simulando execução
+SELECT * FROM Avaliacao;
